@@ -143,7 +143,7 @@ async function page(name, templateFile, extra = {}, templateName = name) {
 
 (async () => {
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-  const keep = ['base.css', 'velreya.css', 'boutique.css', 'theme.js', 'velreya-bottle.webp', 'velreya-logo.png', 'velreya-logo-dark.png'];
+  const keep = ['base.css', 'velreya.css', 'boutique.css', 'theme.js', 'velreya-logo.png', 'velreya-logo-dark.png'];
   for (const f of keep) fs.copyFileSync(path.join(THEME, 'assets', f), path.join(OUT, 'assets', f));
   await page('index', 'index.json');
   const builder = await renderSection('discovery-builder', { type: 'discovery-builder', settings: { context: 'modal' } });
@@ -153,8 +153,16 @@ async function page(name, templateFile, extra = {}, templateName = name) {
   // Shopify-only routes have no page here: point them at '#'
   html = html.replace(/href="\/(?!\/)[^"]*"/g, 'href="#"').replace(/action="\/[^"]*"/g, 'action="#"');
   html = html.replace('<title>', '<meta name="robots" content="noindex">\n    <title>');
+  // showcase only: give every tagged bottle its own fragrance bottle (tools/showcase-bottles)
+  const bottleDir = path.join(__dirname, 'showcase-bottles');
+  if (fs.existsSync(bottleDir)) {
+    for (const f of fs.readdirSync(bottleDir)) fs.copyFileSync(path.join(bottleDir, f), path.join(OUT, 'assets', f));
+    html = html.replace(/<img src="assets\/velreya-bottle\.webp"([^>]*?) data-fragrance="([a-z0-9-]+)">/g, (m, attrs, h) =>
+      fs.existsSync(path.join(bottleDir, `bottle-${h}.webp`)) ? `<img src="assets/bottle-${h}.webp"${attrs}>` : m);
+  }
   // no real bag offline: honest wording on the confirmation screen
   html = html.replace('Added to your bag', 'Your selection');
+  html = html.replace('"Add discovery set to bag"', '"Confirm my selection"');
   html = html.replace(/<a class="btn btn--gold" href="#">View bag<\/a>\s*/, '');
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
   // offline behaviour for the copied script: no fetch for the atelier, confirmation instead of a cart

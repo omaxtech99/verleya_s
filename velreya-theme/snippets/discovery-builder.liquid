@@ -75,7 +75,7 @@
           -%}
           <div class="atl__row{% unless available %} is-unavailable{% endunless %}" style="--accent: {{ f[4] | strip }}; --atmos: {{ f[5] | strip }};"
             data-scent data-index="{{ n | minus: 1 }}" data-id="{{ mini.id }}" data-title="{{ f[1] | strip | escape }}" data-available="{{ available }}">
-            <span class="atl__thumb" data-scent-media>{% render 'bottle-image', image: thumb, sizes: '120px', alt: '', mask: false %}</span>
+            <span class="atl__thumb" data-scent-media>{% render 'bottle-image', image: thumb, sizes: '120px', alt: '', mask: false, fragrance: f_handle %}</span>
             <button type="button" class="atl__inspect" data-inspect="{{ n | minus: 1 }}" aria-label="{{ 'discovery.view_notes_for' | t: name: f[1] | strip | escape }}">
               <span class="atl__num">{{ n | prepend: '0' | slice: -2, 2 }}</span>
               <span class="atl__name">{{ f[1] | strip }}</span>

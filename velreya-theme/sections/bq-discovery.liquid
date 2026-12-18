@@ -17,8 +17,9 @@
             {%- assign f = line | strip | split: '|' -%}
             {%- if f.size < 9 or n >= needed -%}{%- continue -%}{%- endif -%}
             {%- assign n = n | plus: 1 -%}
+            {%- assign f_handle = f[0] | strip | downcase -%}
             <div class="bq-disc__mini" style="--i: {{ n }}; --accent: {{ f[4] | strip }};" data-reveal>
-              <span data-parallax="{% cycle '-0.03', '-0.07', '-0.04', '-0.08' %}">{% render 'bottle-image', sizes: '(min-width: 990px) 9vw, 20vw', alt: '', mask: false %}</span>
+              <span data-parallax="{% cycle '-0.03', '-0.07', '-0.04', '-0.08' %}">{% render 'bottle-image', sizes: '(min-width: 990px) 9vw, 20vw', alt: '', mask: false, fragrance: f_handle %}</span>
               <span class="bq-disc__label">{{ f[1] | strip }}</span>
             </div>
           {%- endfor -%}

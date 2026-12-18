@@ -6,13 +6,13 @@
     <div class="bq-about__grid">
       <figure class="bq-about__img bq-about__img--a" data-reveal style="--panel: {{ s.panel_a }};">
         <span class="bq-about__inner" data-parallax="0.04">
-          {%- if s.image_a != blank -%}{% render 'image', image: s.image_a, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 16vw, 40vw', class: 'bq-about__bottle', mask: false %}{%- endif -%}
+          {%- if s.image_a != blank -%}{% render 'image', image: s.image_a, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 16vw, 40vw', class: 'bq-about__bottle', mask: false, fragrance: 'azure' %}{%- endif -%}
         </span>
       </figure>
       <div class="bq-about__right">
         <figure class="bq-about__img bq-about__img--b" data-reveal style="--panel: {{ s.panel_b }};">
           <span class="bq-about__inner" data-parallax="-0.04">
-            {%- if s.image_b != blank -%}{% render 'image', image: s.image_b, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 36vw', class: 'bq-about__bottle', mask: false %}{%- endif -%}
+            {%- if s.image_b != blank -%}{% render 'image', image: s.image_b, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 36vw', class: 'bq-about__bottle', mask: false, fragrance: 'ambre' %}{%- endif -%}
           </span>
         </figure>
         <div class="bq-about__copy" data-reveal>

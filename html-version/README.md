@@ -11,6 +11,7 @@ A standalone HTML copy of the VELREYA homepage (Boutique layout). Open `index.ht
 - Links to store pages (collections, products, policies) point to `#`, because those pages exist only in Shopify.
 - Fonts load from Google Fonts (Outfit); without internet the page falls back to a system sans-serif.
 - Fragrance names, taglines and notes are the official catalogue from the theme settings.
+- **Bottles:** each fragrance has its own lighter, colour-tinted bottle with its name on the label (`tools/showcase-bottles/`). These are **illustrative**, digitally made from the single Velour photograph — replace them with real product photography when available (`tools/make-showcase-bottles.py` regenerates them).
 
 To regenerate after changing the theme:
 

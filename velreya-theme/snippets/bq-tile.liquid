@@ -5,6 +5,7 @@
 {%- liquid
   assign url = fp.url | default: fallback_url
   assign f_name = f[1] | strip
+  assign f_handle = f[0] | strip | downcase
 -%}
 <article class="bq-tile" style="--accent: {{ f[4] | strip }};" data-reveal>
   <a class="bq-tile__media" href="{{ url }}" aria-label="{{ f_name | escape }}">
@@ -12,7 +13,7 @@
     {%- if fp.featured_image -%}
       {% render 'image', image: fp.featured_image, sizes: '(min-width: 990px) 24vw, 46vw', class: 'bq-tile__img', alt: f_name %}
     {%- else -%}
-      {% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 30vw', class: 'bq-tile__bottle', alt: f_name, mask: false %}
+      {% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 30vw', class: 'bq-tile__bottle', alt: f_name, mask: false, fragrance: f_handle %}
     {%- endif -%}
     {%- if fp and fp.available == false -%}<span class="bq-tile__badge">{{ 'products.sold_out' | t }}</span>{%- endif -%}
     <span class="bq-tile__cta" aria-hidden="true">{{ 'products.view_fragrance' | t }}</span>

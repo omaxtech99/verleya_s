@@ -27,7 +27,7 @@
               {%- if block.settings.image != blank -%}
                 {% render 'image', image: block.settings.image, sizes: '(min-width: 990px) 30vw, 90vw', class: 'bq-cat__img' %}
               {%- else -%}
-                {% render 'bottle-image', sizes: '(min-width: 990px) 12vw, 36vw', class: 'bq-cat__bottle', alt: '', mask: false %}
+                {% render 'bottle-image', sizes: '(min-width: 990px) 12vw, 36vw', class: 'bq-cat__bottle', alt: '', mask: false, fragrance: first %}
               {%- endif -%}
             </span>
             <span class="bq-cat__title">{{ block.settings.label | default: c.title }}</span>

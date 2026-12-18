@@ -4,7 +4,7 @@
   <span class="bq-cta__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
   <div class="bq-container bq-cta__grid">
     <figure class="bq-cta__media" data-reveal style="--tile: {{ s.tile_color }};">
-      {%- if s.image != blank -%}{% render 'image', image: s.image, sizes: '(min-width: 990px) 30vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 10vw, 30vw', class: 'bq-cta__bottle', mask: false %}{%- endif -%}
+      {%- if s.image != blank -%}{% render 'image', image: s.image, sizes: '(min-width: 990px) 30vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 10vw, 30vw', class: 'bq-cta__bottle', mask: false, fragrance: 'solara' %}{%- endif -%}
     </figure>
     <span class="bq-cta__divider" aria-hidden="true"></span>
     <div class="bq-cta__copy" data-reveal>

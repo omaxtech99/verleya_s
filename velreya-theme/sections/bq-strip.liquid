@@ -16,7 +16,7 @@
         {%- assign n = n | plus: 1 -%}
         {%- assign f_handle = f[0] | strip | downcase -%}
         <li><a class="bq-strip__item bq-strip__item--tint" href="{{ routes.root_url }}products/{{ f_handle }}" style="--accent: {{ f[4] | strip }};" aria-label="{{ f[1] | strip }}">
-          {% render 'bottle-image', sizes: '10vw', alt: '', mask: false %}<span>{{ f[1] | strip }}</span>
+          {% render 'bottle-image', sizes: '10vw', alt: '', mask: false, fragrance: f_handle %}<span>{{ f[1] | strip }}</span>
         </a></li>
       {%- endfor -%}
     {%- endif -%}
