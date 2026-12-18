@@ -3,7 +3,8 @@
   "private": true,
   "description": "Builds the standalone HTML version of the VELREYA homepage from the Shopify theme.",
   "scripts": {
-    "build-html": "node build-html.js ../velreya-theme ../html-version"
+    "build-html": "node build-html.js ../velreya-theme ../html-version",
+    "build-showcase": "node build-showcase.js ../html-version ../html-version/velreya-showcase.html"
   },
   "dependencies": {
     "liquidjs": "^10.0.0"

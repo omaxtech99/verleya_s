@@ -1,5 +1,9 @@
 # VELREYA — HTML version
 
+**`velreya-showcase.html` — one single file for showcasing.** CSS, JavaScript and images are all inside it: open it, email it or upload it on its own, no other files needed (fonts still load from Google Fonts when online).
+
+`index.html` + `assets/` is the same page as separate files, easier to edit.
+
 A standalone HTML copy of the VELREYA homepage (Boutique layout). Open `index.html` in any browser — no Shopify, server or build step needed.
 
 - Built from the Shopify theme in `../velreya-theme`, so the design matches the store exactly.
@@ -14,4 +18,5 @@ To regenerate after changing the theme:
 cd tools
 npm install
 npm run build-html
+npm run build-showcase
 ```
