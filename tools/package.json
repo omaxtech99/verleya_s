@@ -1,0 +1,11 @@
+{
+  "name": "velreya-tools",
+  "private": true,
+  "description": "Builds the standalone HTML version of the VELREYA homepage from the Shopify theme.",
+  "scripts": {
+    "build-html": "node build-html.js ../velreya-theme ../html-version"
+  },
+  "dependencies": {
+    "liquidjs": "^10.0.0"
+  }
+}
