@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+{%- if s.left != blank or s.right != blank -%}
+<div class="bq-topbar" style="--band: {{ s.color }};">
+  <div class="bq-topbar__left">
+    {%- if s.left_link != blank -%}<a href="{{ s.left_link }}">{{ s.left }}</a>{%- else -%}<span>{{ s.left }}</span>{%- endif -%}
+    {%- if s.middle != blank -%}<span class="bq-topbar__div" aria-hidden="true"></span><span>{{ s.middle }}</span>{%- endif -%}
+  </div>
+  {%- if s.right != blank -%}<div class="bq-topbar__right">{{ s.right }}</div>{%- endif -%}
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Top bar",
+  "settings": [
+    { "type": "paragraph", "content": "Only publish real contact details and service promises." },
+    { "type": "color", "id": "color", "label": "Color", "default": "#E4EFE8" },
+    { "type": "text", "id": "left", "label": "Left text", "default": "Contact us" },
+    { "type": "url", "id": "left_link", "label": "Left link" },
+    { "type": "text", "id": "middle", "label": "Second text (e.g. support email)" },
+    { "type": "text", "id": "right", "label": "Right text", "default": "Build your 4 × 12ml discovery set" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+{%- liquid
+  assign s = section.settings
+  assign bundle = settings.discovery_product
+  assign needed = settings.discovery_count | default: 4
+  assign lines = settings.fragrance_catalog | newline_to_br | replace: '<br>', '<br />' | split: '<br />'
+-%}
+<section class="bq-disc" style="--panel: {{ s.color }};">
+  <span class="bq-disc__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
+  <div class="bq-container bq-disc__grid">
+    <div class="bq-disc__visual" aria-hidden="true">
+      {%- if s.image != blank -%}
+        {% render 'image', image: s.image, sizes: '(min-width: 990px) 45vw, 100vw', class: 'bq-disc__img' %}
+      {%- else -%}
+        <div class="bq-disc__bottles">
+          {%- assign n = 0 -%}
+          {%- for line in lines -%}
+            {%- assign f = line | strip | split: '|' -%}
+            {%- if f.size < 9 or n >= needed -%}{%- continue -%}{%- endif -%}
+            {%- assign n = n | plus: 1 -%}
+            <div class="bq-disc__mini" style="--i: {{ n }}; --accent: {{ f[4] | strip }};" data-reveal>
+              <span data-parallax="{% cycle '-0.03', '-0.07', '-0.04', '-0.08' %}">{% render 'bottle-image', sizes: '(min-width: 990px) 9vw, 20vw', alt: '', mask: false %}</span>
+              <span class="bq-disc__label">{{ f[1] | strip }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <span class="bq-disc__divider" aria-hidden="true"></span>
+    <div class="bq-disc__copy" data-reveal>
+      {%- if s.tag != blank -%}<span class="bq-tag">{{ s.tag }}</span>{%- endif -%}
+      <h2 class="bq-title bq-title--left">{{ s.title }}</h2>
+      <p class="bq-disc__text">{{ s.text }}</p>
+      <ul class="bq-disc__stats" role="list">
+        <li><strong data-count-to="{{ needed }}">{{ needed }}</strong><span>{{ 'discovery.miniatures' | t }}</span></li>
+        <li><strong>{{ settings.mini_option_value }}</strong><span>{{ 'discovery.each' | t }}</span></li>
+        {%- if bundle != blank -%}<li><strong>{% render 'price', product: bundle %}</strong><span>{{ 'discovery.the_set' | t }}</span></li>{%- endif -%}
+      </ul>
+      <button type="button" class="bq-btn bq-btn--dark" data-discovery-open aria-haspopup="dialog">{{ s.cta }}{% render 'bq-arrow' %}</button>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique discovery set",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+    { "type": "color", "id": "color", "label": "Background", "default": "#F7F0E3" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "The Discovery Atelier" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Four Scents. One Signature." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Curate a personal collection of four 12ml fragrances from our twelve distinctive creations." },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Build your discovery set" }
+  ],
+  "presets": [ { "name": "Boutique discovery set" } ]
+}
+{% endschema %}

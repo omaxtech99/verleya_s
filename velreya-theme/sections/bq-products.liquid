@@ -1,0 +1,51 @@
+{%- liquid
+  assign s = section.settings
+  assign col = s.collection | default: settings.discovery_collection | default: collections.all
+  assign lines = settings.fragrance_catalog | newline_to_br | replace: '<br>', '<br />' | split: '<br />'
+  assign start = s.offset | default: 0
+  assign shown = 0
+-%}
+<section class="bq-products">
+  <div class="bq-container">
+    {% render 'bq-head', tag: s.tag, title: s.title %}
+    <ul class="bq-grid bq-grid--4" role="list">
+      {%- assign n = 0 -%}
+      {%- for line in lines -%}
+        {%- assign f = line | strip | split: '|' -%}
+        {%- if f.size < 9 -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- if n <= start or shown >= s.limit -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign shown = shown | plus: 1
+          assign f_handle = f[0] | strip | downcase
+          assign fp = nil
+          for p in col.products
+            if p.handle == f_handle
+              assign fp = p
+              break
+            endif
+          endfor
+        -%}
+        <li>{% render 'bq-tile', f: f, fp: fp, fallback_url: col.url, index: n %}</li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.cta != blank -%}
+      <div class="bq-center" data-reveal><a class="bq-btn" href="{{ col.url | default: routes.all_products_collection_url }}">{{ s.cta }}{% render 'bq-arrow' %}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique product grid",
+  "settings": [
+    { "type": "paragraph", "content": "Shows fragrances from Theme settings → Fragrance catalog, with prices from the matching products." },
+    { "type": "collection", "id": "collection", "label": "Collection for prices and links" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "Signature scents" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Our Fragrances" },
+    { "type": "range", "id": "offset", "label": "Skip first fragrances", "min": 0, "max": 8, "step": 1, "default": 0 },
+    { "type": "range", "id": "limit", "label": "Fragrances shown", "min": 4, "max": 12, "step": 4, "default": 4 },
+    { "type": "text", "id": "cta", "label": "Button" }
+  ],
+  "presets": [ { "name": "Boutique product grid" } ]
+}
+{% endschema %}

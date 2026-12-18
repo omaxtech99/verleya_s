@@ -92,13 +92,13 @@
         "type": "font_picker",
         "id": "font_heading",
         "label": "Editorial serif (headings)",
-        "default": "cormorant_n3"
+        "default": "outfit_n3"
       },
       {
         "type": "font_picker",
         "id": "font_body",
         "label": "Sans-serif (interface and body)",
-        "default": "manrope_n4"
+        "default": "outfit_n3"
       },
       {
         "type": "range",

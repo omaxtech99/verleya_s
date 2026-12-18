@@ -1,0 +1,36 @@
+{%- liquid
+  assign s = section.settings
+  assign blog = s.blog | default: blogs.news
+-%}
+{%- if blog.articles.size > 0 -%}
+<section class="bq-news">
+  <div class="bq-container">
+    {% render 'bq-head', tag: s.tag, title: s.title %}
+    <ul class="bq-grid bq-grid--3" role="list">
+      {%- for article in blog.articles limit: 3 -%}
+        <li>
+          <a class="bq-post" href="{{ article.url }}" data-reveal>
+            <span class="bq-post__media">{%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 900', sizes: '(min-width: 990px) 30vw, 90vw', alt: article.image.alt | escape }}{%- endif -%}</span>
+            <span class="bq-post__date">{{ article.published_at | time_tag: format: 'date' }}</span>
+            <span class="bq-post__title">{{ article.title }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="bq-center" data-reveal><a class="bq-btn" href="{{ blog.url }}">{{ s.cta }}{% render 'bq-arrow' %}</a></div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Boutique journal",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the latest posts of a blog. Hidden while the blog is empty." },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "Journal" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Stories from the House" },
+    { "type": "text", "id": "cta", "label": "Button", "default": "View all stories" }
+  ],
+  "presets": [ { "name": "Boutique journal" } ]
+}
+{% endschema %}

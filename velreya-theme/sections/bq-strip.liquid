@@ -1,0 +1,40 @@
+{%- liquid
+  assign s = section.settings
+  assign lines = settings.fragrance_catalog | newline_to_br | replace: '<br>', '<br />' | split: '<br />'
+-%}
+<section class="bq-strip" aria-label="{{ s.label | escape }}">
+  <ul class="bq-strip__list" role="list">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><a class="bq-strip__item" href="{{ block.settings.link | default: settings.social_instagram | default: '#' }}">{%- if block.settings.image -%}{% render 'image', image: block.settings.image, sizes: '20vw', alt: '' %}{%- endif -%}</a></li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign n = 0 -%}
+      {%- for line in lines -%}
+        {%- assign f = line | strip | split: '|' -%}
+        {%- if f.size < 9 or n >= 5 -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- assign f_handle = f[0] | strip | downcase -%}
+        <li><a class="bq-strip__item bq-strip__item--tint" href="{{ routes.root_url }}products/{{ f_handle }}" style="--accent: {{ f[4] | strip }};" aria-label="{{ f[1] | strip }}">
+          {% render 'bottle-image', sizes: '10vw', alt: '', mask: false %}<span>{{ f[1] | strip }}</span>
+        </a></li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+{% schema %}
+{
+  "name": "Boutique image strip",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "VELREYA moments" }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "url", "id": "link", "label": "Link", "info": "Defaults to your Instagram (Theme settings → Social media)." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Boutique image strip" } ]
+}
+{% endschema %}

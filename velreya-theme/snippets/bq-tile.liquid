@@ -1,0 +1,25 @@
+{%- comment -%}
+  Boutique-style product tile for one catalog fragrance.
+  Params: f (catalog fields array), fp (Shopify product or nil), fallback_url, index
+{%- endcomment -%}
+{%- liquid
+  assign url = fp.url | default: fallback_url
+  assign f_name = f[1] | strip
+-%}
+<article class="bq-tile" style="--accent: {{ f[4] | strip }};" data-reveal>
+  <a class="bq-tile__media" href="{{ url }}" aria-label="{{ f_name | escape }}">
+    <span class="bq-tile__halo" aria-hidden="true"></span>
+    {%- if fp.featured_image -%}
+      {% render 'image', image: fp.featured_image, sizes: '(min-width: 990px) 24vw, 46vw', class: 'bq-tile__img', alt: f_name %}
+    {%- else -%}
+      {% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 30vw', class: 'bq-tile__bottle', alt: f_name, mask: false %}
+    {%- endif -%}
+    {%- if fp and fp.available == false -%}<span class="bq-tile__badge">{{ 'products.sold_out' | t }}</span>{%- endif -%}
+    <span class="bq-tile__cta" aria-hidden="true">{{ 'products.view_fragrance' | t }}</span>
+  </a>
+  <div class="bq-tile__body">
+    <h3 class="bq-tile__name"><a href="{{ url }}">{{ f_name | capitalize }}</a></h3>
+    <p class="bq-tile__char">{{ f[3] | strip }}</p>
+    {%- if fp -%}<p class="bq-tile__price">{% render 'price', product: fp, show_from: true %}</p>{%- endif -%}
+  </div>
+</article>

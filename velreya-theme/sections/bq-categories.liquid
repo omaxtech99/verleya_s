@@ -1,0 +1,63 @@
+{%- liquid
+  assign s = section.settings
+  assign lines = settings.fragrance_catalog | newline_to_br | replace: '<br>', '<br />' | split: '<br />'
+-%}
+<section class="bq-cats">
+  <div class="bq-container">
+    {% render 'bq-head', tag: s.tag, title: s.title %}
+    <ul class="bq-grid bq-grid--3" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign first = block.settings.handles | downcase | split: ',' | first | strip
+          assign accent = '#E9D9CC'
+          for line in lines
+            assign f = line | strip | split: '|'
+            if f.size > 8
+              assign h = f[0] | strip | downcase
+              if h == first
+                assign accent = f[4] | strip
+              endif
+            endif
+          endfor
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="bq-cat" href="{{ c.url | default: routes.all_products_collection_url }}" style="--accent: {{ accent }};" data-reveal>
+            <span class="bq-cat__media">
+              {%- if block.settings.image != blank -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 990px) 30vw, 90vw', class: 'bq-cat__img' %}
+              {%- else -%}
+                {% render 'bottle-image', sizes: '(min-width: 990px) 12vw, 36vw', class: 'bq-cat__bottle', alt: '', mask: false %}
+              {%- endif -%}
+            </span>
+            <span class="bq-cat__title">{{ block.settings.label | default: c.title }}</span>
+            <span class="bq-cat__btn">{{ s.button }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.cta != blank -%}<div class="bq-center" data-reveal><a class="bq-btn" href="{{ s.link | default: routes.collections_url }}">{{ s.cta }}{% render 'bq-arrow' %}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique categories",
+  "settings": [
+    { "type": "text", "id": "tag", "label": "Tag", "default": "Find your signature" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by Character" },
+    { "type": "text", "id": "button", "label": "Tile button", "default": "Shop now" },
+    { "type": "text", "id": "cta", "label": "Button below", "default": "View all fragrances" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "family", "name": "Category", "settings": [
+      { "type": "text", "id": "label", "label": "Name" },
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "handles", "label": "Tint from fragrance (catalog handle)", "info": "Colors the tile until an image is added, e.g. azure" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Boutique categories" } ]
+}
+{% endschema %}

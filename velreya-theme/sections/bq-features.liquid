@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+<section class="bq-features" style="--band: {{ s.color }};">
+  <span class="bq-features__swirl">{% render 'bq-ornament', name: 'swirl' %}</span>
+  <span class="bq-features__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
+  <div class="bq-container">
+    <ul class="bq-features__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign href = block.settings.link
+          case block.settings.policy
+            when 'shipping'
+              assign href = shop.shipping_policy.url
+            when 'refund'
+              assign href = shop.refund_policy.url
+          endcase
+        -%}
+        <li class="bq-feature" {{ block.shopify_attributes }} data-reveal>
+          {%- if href != blank -%}<a class="bq-feature__link" href="{{ href }}">{%- endif -%}
+          <span class="bq-feature__icon">{% render 'icon', name: block.settings.icon, size: 34 %}</span>
+          <span>
+            <span class="bq-feature__title">{{ block.settings.title }}</span>
+            <span class="bq-feature__text">{{ block.settings.text }}</span>
+          </span>
+          {%- if href != blank -%}</a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique features",
+  "settings": [
+    { "type": "paragraph", "content": "Only list services your store actually provides." },
+    { "type": "color", "id": "color", "label": "Band color", "default": "#E4EFE8" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Feature", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "bag", "label": "Bag" }, { "value": "lock", "label": "Lock" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" }, { "value": "chat", "label": "Support" }, { "value": "shield", "label": "Shield" } ], "default": "bag" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Feature" },
+      { "type": "text", "id": "text", "label": "Text" },
+      { "type": "select", "id": "policy", "label": "Link to policy", "options": [ { "value": "none", "label": "None / custom" }, { "value": "shipping", "label": "Shipping policy" }, { "value": "refund", "label": "Refund policy" } ], "default": "none" },
+      { "type": "url", "id": "link", "label": "Custom link" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Boutique features" } ]
+}
+{% endschema %}

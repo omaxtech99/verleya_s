@@ -1,0 +1,5 @@
+{%- comment -%} Boutique section heading: blush tag + light title. Params: tag, title, align {%- endcomment -%}
+<div class="bq-head{% if align == 'left' %} bq-head--left{% endif %}" data-reveal>
+  {%- if tag != blank -%}<span class="bq-tag">{{ tag }}</span>{%- endif -%}
+  {%- if title != blank -%}<h2 class="bq-title">{{ title }}</h2>{%- endif -%}
+</div>

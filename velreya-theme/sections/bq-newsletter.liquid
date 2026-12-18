@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+<section class="bq-cta" style="--panel: {{ s.color }};">
+  <span class="bq-cta__swirl">{% render 'bq-ornament', name: 'swirl' %}</span>
+  <span class="bq-cta__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
+  <div class="bq-container bq-cta__grid">
+    <figure class="bq-cta__media" data-reveal style="--tile: {{ s.tile_color }};">
+      {%- if s.image != blank -%}{% render 'image', image: s.image, sizes: '(min-width: 990px) 30vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 10vw, 30vw', class: 'bq-cta__bottle', mask: false %}{%- endif -%}
+    </figure>
+    <span class="bq-cta__divider" aria-hidden="true"></span>
+    <div class="bq-cta__copy" data-reveal>
+      <h2 class="bq-cta__title">{{ s.title }}</h2>
+      <p class="bq-cta__text">{{ s.text }}</p>
+      {%- form 'customer', class: 'bq-cta__form', id: 'BqNewsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-success" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          <label class="visually-hidden" for="BqEmail">{{ 'newsletter.email' | t }}</label>
+          <input id="BqEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}">
+          <button type="submit" aria-label="{{ 'newsletter.subscribe' | t }}">{% render 'icon', name: 'arrow-right', size: 20 %}</button>
+          {%- if form.errors -%}<p class="form-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique newsletter",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "color", "id": "color", "label": "Background", "default": "#F7F0E3" },
+    { "type": "color", "id": "tile_color", "label": "Image tile color (no image)", "default": "#D8BE97" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "The VELREYA Letter" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Join our community for new creations and private previews." }
+  ],
+  "presets": [ { "name": "Boutique newsletter" } ]
+}
+{% endschema %}

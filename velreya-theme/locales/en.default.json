@@ -92,7 +92,8 @@
     "ready": "Your discovery set is ready.",
     "continue": "Continue exploring",
     "edit_set": "Edit set",
-    "not_ready": "These fragrances aren’t set up as products in Shopify yet, so the set can’t be added to the bag. See README section 2."
+    "not_ready": "These fragrances aren’t set up as products in Shopify yet, so the set can’t be added to the bag. See README section 2.",
+    "the_set": "The set"
   },
   "cart": {
     "title": "Your bag",
@@ -156,7 +157,8 @@
     "rights": "All rights reserved.",
     "payment_methods": "Payment methods",
     "country": "Country / region",
-    "nav": "Footer"
+    "nav": "Footer",
+    "consent": "By subscribing you agree to our"
   },
   "explore": {
     "index": "Fragrances",

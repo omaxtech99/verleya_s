@@ -1,203 +1,138 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "bq-hero",
       "settings": {
-        "cta1_link": "/collections/all",
-        "cta2_link": "/pages/explore",
-        "bottle_link": "/products/velour"
+        "cta1_link": "/collections/all"
       }
     },
-    "statement": {
-      "type": "world-of-velreya",
+    "about": {
+      "type": "bq-about",
       "settings": {
-        "link": "/pages/our-story",
-        "cta": "Our story"
+        "link": "/collections/all"
       }
     },
-    "atelier": {
-      "type": "discovery-atelier"
-    },
-    "discovery": {
-      "type": "fragrance-discovery",
+    "best": {
+      "type": "bq-products",
       "settings": {
-        "explore_link": "/pages/explore"
+        "tag": "Signature scents",
+        "title": "Our Fragrances",
+        "limit": 4
       }
     },
-    "showcase": {
-      "type": "shop-fragrances"
-    },
-    "spotlight": {
-      "type": "featured-fragrance",
-      "settings": {
-        "explore_link": "/pages/explore"
-      }
-    },
-    "composition": {
-      "type": "art-of-fragrance",
+    "features": {
+      "type": "bq-features",
       "blocks": {
-        "composition-0": {
-          "type": "tier",
+        "features-0": {
+          "type": "item",
           "settings": {
-            "title": "Top",
-            "timing": "The first impression",
-            "text": "The notes you meet in the opening moments, bright and immediate."
+            "icon": "bag",
+            "title": "Discovery Set",
+            "text": "Any 4 \u00d7 12ml"
           }
         },
-        "composition-1": {
-          "type": "tier",
+        "features-1": {
+          "type": "item",
           "settings": {
-            "title": "Heart",
-            "timing": "The character",
-            "text": "What emerges as the opening settles and the fragrance shows its personality."
+            "icon": "lock",
+            "title": "Secure Checkout",
+            "text": "Encrypted by Shopify"
           }
         },
-        "composition-2": {
-          "type": "tier",
-          "settings": {
-            "title": "Base",
-            "timing": "The foundation",
-            "text": "The deeper notes that give the fragrance its depth and its memory."
-          }
-        }
-      },
-      "block_order": [
-        "composition-0",
-        "composition-1",
-        "composition-2"
-      ]
-    },
-    "signature": {
-      "type": "find-your-scent",
-      "blocks": {
-        "signature-0": {
-          "type": "family",
-          "settings": {
-            "label": "Fresh",
-            "handles": "azure, solara"
-          }
-        },
-        "signature-1": {
-          "type": "family",
-          "settings": {
-            "label": "Floral",
-            "handles": "rouge, lumi, blanc"
-          }
-        },
-        "signature-2": {
-          "type": "family",
-          "settings": {
-            "label": "Woody",
-            "handles": "terra, cuir"
-          }
-        },
-        "signature-3": {
-          "type": "family",
-          "settings": {
-            "label": "Warm & Spicy",
-            "handles": "ember, nova"
-          }
-        },
-        "signature-4": {
-          "type": "family",
-          "settings": {
-            "label": "Gourmand",
-            "handles": "velour, ambre"
-          }
-        },
-        "signature-5": {
-          "type": "family",
-          "settings": {
-            "label": "Soft & Musky",
-            "handles": "aura, lumi"
-          }
-        }
-      },
-      "block_order": [
-        "signature-0",
-        "signature-1",
-        "signature-2",
-        "signature-3",
-        "signature-4",
-        "signature-5"
-      ]
-    },
-    "philosophy": {
-      "type": "philosophy",
-      "settings": {
-        "link": "/pages/our-story"
-      }
-    },
-    "explore": {
-      "type": "explore-preview",
-      "settings": {
-        "link": "/pages/explore"
-      }
-    },
-    "confidence": {
-      "type": "customer-confidence",
-      "settings": {
-        "scheme": "dark"
-      },
-      "blocks": {
-        "confidence-0": {
+        "features-2": {
           "type": "item",
           "settings": {
             "icon": "truck",
             "title": "Shipping",
-            "text": "Delivery coverage, timelines and charges are listed in our shipping policy.",
-            "policy": "shipping",
-            "link_label": "Shipping policy"
+            "text": "See our shipping policy",
+            "policy": "shipping"
           }
         },
-        "confidence-1": {
-          "type": "item",
-          "settings": {
-            "icon": "return",
-            "title": "Returns",
-            "text": "Read exactly how returns and refunds work before you order.",
-            "policy": "refund",
-            "link_label": "Refund policy"
-          }
-        },
-        "confidence-2": {
+        "features-3": {
           "type": "item",
           "settings": {
             "icon": "chat",
-            "title": "Support",
-            "text": "Questions about a fragrance or an order? Write to us.",
-            "link": "/pages/contact",
-            "link_label": "Contact us"
-          }
-        },
-        "confidence-3": {
-          "type": "item",
-          "settings": {
-            "icon": "lock",
-            "title": "Checkout",
-            "text": "Secure checkout through Shopify."
+            "title": "Customer Care",
+            "text": "We are here to help",
+            "link": "/pages/contact"
           }
         }
       },
       "block_order": [
-        "confidence-0",
-        "confidence-1",
-        "confidence-2",
-        "confidence-3"
+        "features-0",
+        "features-1",
+        "features-2",
+        "features-3"
       ]
+    },
+    "collection": {
+      "type": "bq-products",
+      "settings": {
+        "tag": "The collection",
+        "title": "Discover All Twelve",
+        "offset": 4,
+        "limit": 8,
+        "cta": "View all fragrances"
+      }
+    },
+    "discovery": {
+      "type": "bq-discovery"
+    },
+    "categories": {
+      "type": "bq-categories",
+      "blocks": {
+        "categories-0": {
+          "type": "family",
+          "settings": {
+            "label": "Fresh",
+            "handles": "azure"
+          }
+        },
+        "categories-1": {
+          "type": "family",
+          "settings": {
+            "label": "Floral",
+            "handles": "rouge"
+          }
+        },
+        "categories-2": {
+          "type": "family",
+          "settings": {
+            "label": "Warm & Spicy",
+            "handles": "ember"
+          }
+        }
+      },
+      "block_order": [
+        "categories-0",
+        "categories-1",
+        "categories-2"
+      ]
+    },
+    "newsletter": {
+      "type": "bq-newsletter"
+    },
+    "reviews": {
+      "type": "bq-reviews"
+    },
+    "journal": {
+      "type": "bq-news"
+    },
+    "strip": {
+      "type": "bq-strip"
     }
   },
   "order": [
     "hero",
-    "statement",
-    "atelier",
+    "about",
+    "best",
+    "features",
+    "collection",
     "discovery",
-    "showcase",
-    "spotlight",
-    "composition",
-    "signature",
-    "philosophy",
-    "explore",
-    "confidence"
+    "categories",
+    "newsletter",
+    "reviews",
+    "journal",
+    "strip"
   ]
 }

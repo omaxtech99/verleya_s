@@ -2,11 +2,15 @@
   assign body_medium = settings.font_body | font_modify: 'weight', '500'
   assign body_bold = settings.font_body | font_modify: 'weight', 'bold'
   assign heading_italic = settings.font_heading | font_modify: 'style', 'italic'
+  assign heading_light = settings.font_heading | font_modify: 'weight', '200'
+  assign heading_regular = settings.font_heading | font_modify: 'weight', '400'
 -%}
 <style>
   {{ settings.font_heading | font_face: font_display: 'swap' }}
   {{ settings.font_body | font_face: font_display: 'swap' }}
   {%- if heading_italic %}{{ heading_italic | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if heading_light %}{{ heading_light | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if heading_regular %}{{ heading_regular | font_face: font_display: 'swap' }}{% endif -%}
   {%- if body_medium %}{{ body_medium | font_face: font_display: 'swap' }}{% endif -%}
   {%- if body_bold %}{{ body_bold | font_face: font_display: 'swap' }}{% endif -%}
 

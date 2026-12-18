@@ -1,0 +1,44 @@
+{%- comment -%} Renders only reviews the merchant adds as blocks — no placeholder testimonials are ever shown. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="bq-reviews" style="--panel: {{ section.settings.color }};">
+  <span class="bq-reviews__swirl">{% render 'bq-ornament', name: 'swirl' %}</span>
+  <span class="bq-reviews__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
+  <div class="bq-container">
+    <bq-slider class="bq-reviews__slider" data-slider>
+      {%- for block in section.blocks -%}
+        <figure class="bq-review" {{ block.shopify_attributes }} data-slide{% unless forloop.first %} hidden{% endunless %}>
+          <blockquote class="bq-review__text">“{{ block.settings.quote }}”</blockquote>
+          <figcaption class="bq-review__who">
+            {%- if block.settings.photo != blank -%}{{ block.settings.photo | image_url: width: 140 | image_tag: loading: 'lazy', alt: '', class: 'bq-review__photo' }}{%- endif -%}
+            <span><strong>{{ block.settings.name }}</strong>{%- if block.settings.place != blank -%}<span>{{ block.settings.place }}</span>{%- endif -%}</span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+      {%- if section.blocks.size > 1 -%}
+        <div class="bq-reviews__nav">
+          <button type="button" class="bq-circle" data-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+          <button type="button" class="bq-circle" data-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+        </div>
+      {%- endif -%}
+    </bq-slider>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Boutique reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Add only genuine customer reviews, with the customer's permission. The section stays hidden until you add one." },
+    { "type": "color", "id": "color", "label": "Background", "default": "#F7F0E3" }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "textarea", "id": "quote", "label": "Review" },
+      { "type": "text", "id": "name", "label": "Customer name" },
+      { "type": "text", "id": "place", "label": "City" },
+      { "type": "image_picker", "id": "photo", "label": "Photo (with permission)" }
+    ] }
+  ],
+  "presets": [ { "name": "Boutique reviews" } ]
+}
+{% endschema %}

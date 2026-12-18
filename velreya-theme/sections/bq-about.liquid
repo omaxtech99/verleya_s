@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="bq-about">
+  <div class="bq-container">
+    <p class="bq-about__statement" data-reveal>{{ s.statement }}</p>
+    <span class="bq-about__line" aria-hidden="true" data-reveal></span>
+    <div class="bq-about__grid">
+      <figure class="bq-about__img bq-about__img--a" data-reveal style="--panel: {{ s.panel_a }};">
+        <span class="bq-about__inner" data-parallax="0.04">
+          {%- if s.image_a != blank -%}{% render 'image', image: s.image_a, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 16vw, 40vw', class: 'bq-about__bottle', mask: false %}{%- endif -%}
+        </span>
+      </figure>
+      <div class="bq-about__right">
+        <figure class="bq-about__img bq-about__img--b" data-reveal style="--panel: {{ s.panel_b }};">
+          <span class="bq-about__inner" data-parallax="-0.04">
+            {%- if s.image_b != blank -%}{% render 'image', image: s.image_b, sizes: '(min-width: 990px) 32vw, 90vw' %}{%- else -%}{% render 'bottle-image', sizes: '(min-width: 990px) 14vw, 36vw', class: 'bq-about__bottle', mask: false %}{%- endif -%}
+          </span>
+        </figure>
+        <div class="bq-about__copy" data-reveal>
+          <p>{{ s.text }}</p>
+          {%- if s.cta != blank -%}<a class="bq-btn" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.cta }}{% render 'bq-arrow' %}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique about",
+  "settings": [
+    { "type": "textarea", "id": "statement", "label": "Statement", "default": "VELREYA is a modern fragrance house devoted to presence — twelve creations, each with a personality of its own, made to be worn as your signature." },
+    { "type": "image_picker", "id": "image_a", "label": "Left image" },
+    { "type": "color", "id": "panel_a", "label": "Left panel color (no image)", "default": "#D9E3EA" },
+    { "type": "image_picker", "id": "image_b", "label": "Right image" },
+    { "type": "color", "id": "panel_b", "label": "Right panel color (no image)", "default": "#EEDFD3" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Discover our collection of Eau de Parfum and find the fragrance that feels like you — or curate four in miniature with the Discovery Set." },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Explore now" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [ { "name": "Boutique about" } ]
+}
+{% endschema %}

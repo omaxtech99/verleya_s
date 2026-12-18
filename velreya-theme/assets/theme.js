@@ -821,6 +821,24 @@
     if ($('.form-success, .form-error', panel)) panel.classList.add('is-visible');
   }
 
+  /* ---------- Boutique review slider ---------- */
+  customElements.define('bq-slider', class extends HTMLElement {
+    connectedCallback() {
+      this.slides = $$('[data-slide]', this);
+      this.i = 0;
+      this.addEventListener('click', (e) => {
+        if (e.target.closest('[data-prev]')) this.go(this.i - 1);
+        if (e.target.closest('[data-next]')) this.go(this.i + 1);
+      });
+    }
+    go(i) {
+      const n = this.slides.length;
+      if (!n) return;
+      this.i = (i + n) % n;
+      this.slides.forEach((s, k) => { s.hidden = k !== this.i; });
+    }
+  });
+
   /* ---------- Theme editor support ---------- */
   document.addEventListener('shopify:section:load', (e) => { observeReveal(e.target); initHero(); });
 

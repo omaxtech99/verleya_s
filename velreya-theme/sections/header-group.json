@@ -2,23 +2,24 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "announcement": {
-      "type": "announcement-bar",
+    "topbar": {
+      "type": "top-bar",
       "settings": {
-        "text": "",
-        "link": ""
+        "left": "Contact us",
+        "left_link": "/pages/contact",
+        "right": "Build your 4 \u00d7 12ml discovery set"
       }
     },
     "header": {
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "transparent_home": true
+        "transparent_home": false
       }
     }
   },
   "order": [
-    "announcement",
+    "topbar",
     "header"
   ]
 }

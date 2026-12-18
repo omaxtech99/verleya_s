@@ -76,6 +76,16 @@ handle | Name | Tagline | Character | Accent | Atmosphere | Top notes | Heart no
 - **Default bottle**: `assets/velreya-bottle.webp` is a transparent cut-out of the VELREYA Velour bottle, used wherever a product has no photo yet. Upload a different one in **Theme settings → Fragrance catalog → Default bottle photograph**. Note: the source image carries a small Gemini ✦ AI-generation mark in the lower-right corner, which is left intact. Replace it with final photography before launch.
 - **Logo**: `assets/velreya-logo.png` (VR monogram, transparent) is used until a logo is uploaded in Theme settings → Brand.
 
+
+## Boutique layout (branch `boutique-preview`)
+
+A light, boutique-style homepage inspired by the layout of the Webflow "Boutique" template you supplied: top info bar, centred logo, split hero, statement with offset images, product grids, feature band, Discovery Set panel, category tiles, newsletter panel, reviews, journal, image strip and black footer. Only the layout and visual style were reproduced. None of the template's photographs, brand names or copy are used. Before relying on it commercially, confirm that your Webflow template licence allows its design to be used outside Webflow.
+
+- New sections: `bq-hero`, `bq-about`, `bq-products`, `bq-features`, `bq-discovery`, `bq-categories`, `bq-newsletter`, `bq-reviews`, `bq-news`, `bq-strip`, `top-bar`; styles in `assets/boutique.css` (also re-skins cart, search, product pages and the Discovery Atelier to the light palette).
+- Fonts: Outfit (Shopify font library).
+- **Reviews** only show reviews you add in the theme editor. The section is hidden until then. **Journal** appears once your blog has posts.
+- Default bottle: `assets/velreya-bottle.webp` is now a solid studio cut-out of the Velour bottle, for light backgrounds.
+
 ## 3. How the 4 × 12ml discovery set works
 
 ```

@@ -37,7 +37,7 @@
           {{ settings.logo_dark | image_url: width: 520 | image_tag: class: 'logo logo--dark', alt: shop.name, widths: '260, 520', sizes: '260px', loading: 'eager' }}
         {%- endif -%}
       {%- else -%}
-        <img class="logo logo--asset" src="{{ 'velreya-logo.png' | asset_url }}" width="493" height="303" alt="{{ shop.name }}">
+        <img class="logo logo--asset" src="{{ 'velreya-logo-dark.png' | asset_url }}" width="493" height="303" alt="{{ shop.name }}">
       {%- endif -%}
     </a>
 
@@ -58,7 +58,7 @@
   <div class="drawer__overlay" data-menu-close></div>
   <div class="menu-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" tabindex="-1">
     <div class="drawer__head">
-      <img class="logo logo--asset logo--drawer" src="{{ 'velreya-logo.png' | asset_url }}" width="493" height="303" alt="{{ shop.name }}">
+      <img class="logo logo--asset logo--drawer" src="{{ 'velreya-logo-dark.png' | asset_url }}" width="493" height="303" alt="{{ shop.name }}">
       <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
     </div>
     <ul class="menu-drawer__list" role="list">

@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+<section class="bq-hero" data-hero>
+  <div class="bq-hero__grid">
+    <div class="bq-hero__left">
+      <span class="bq-hero__bloom">{% render 'bq-ornament', name: 'bloom' %}</span>
+      <span class="bq-hero__swirl">{% render 'bq-ornament', name: 'swirl' %}</span>
+      <div class="bq-hero__copy">
+        {%- if s.eyebrow != blank -%}<p class="bq-hero__eyebrow" data-hero-line>{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="bq-hero__title" data-hero-line>{{ s.title }}</h1>
+        {%- if s.subtitle != blank -%}<p class="bq-hero__sub" data-hero-line>{{ s.subtitle }}</p>{%- endif -%}
+        <div class="bq-hero__ctas" data-hero-line>
+          {%- if s.cta1_label != blank -%}<a class="bq-btn" href="{{ s.cta1_link | default: routes.all_products_collection_url }}">{{ s.cta1_label }}{% render 'bq-arrow' %}</a>{%- endif -%}
+          {%- if s.cta2_label != blank -%}<button type="button" class="bq-link" data-discovery-open>{{ s.cta2_label }}</button>{%- endif -%}
+        </div>
+      </div>
+    </div>
+    <div class="bq-hero__right" style="--hero-bg: {{ s.panel_color }};">
+      {%- if s.image != blank -%}
+        {% render 'image', image: s.image, sizes: '(min-width: 990px) 50vw, 100vw', class: 'bq-hero__img', loading: 'eager' %}
+      {%- else -%}
+        <span class="bq-hero__plinth" aria-hidden="true"></span>
+        <span class="bq-hero__float" data-parallax="-0.05">
+          {% render 'bottle-image', sizes: '(min-width: 990px) 22vw, 50vw', class: 'bq-hero__bottle hero2__img', loading: 'eager', alt: s.bottle_alt, mask: false %}
+        </span>
+        <span class="bq-hero__shadow" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Boutique hero",
+  "class": "section-bq-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (right panel)", "info": "Leave empty to show the VELREYA bottle on a tinted panel." },
+    { "type": "color", "id": "panel_color", "label": "Right panel color", "default": "#E8D5C0" },
+    { "type": "text", "id": "bottle_alt", "label": "Bottle description", "default": "VELREYA Velour Eau de Parfum" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Twelve Eau de Parfum" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "The Art of Being Unforgettable" },
+    { "type": "text", "id": "subtitle", "label": "Supporting line", "default": "Some impressions never fade." },
+    { "type": "text", "id": "cta1_label", "label": "Button", "default": "Shop now" },
+    { "type": "url", "id": "cta1_link", "label": "Button link" },
+    { "type": "text", "id": "cta2_label", "label": "Second link (opens discovery set)", "default": "Build a discovery set" }
+  ],
+  "presets": [ { "name": "Boutique hero" } ]
+}
+{% endschema %}
